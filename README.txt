@@ -1,0 +1,2 @@
+CDCP mock exam — 3 batches
+Extract the ZIP. Open one HTML file per participant in Chrome, Edge or Firefox. No internet is needed. Click Start to begin the 60-minute timer. Passing score: 27/40. Results and explanations appear after submission. Local browser storage is used when available; do not close the page during an attempt. These are practice questions, not official EPI/EXIN examination questions.
