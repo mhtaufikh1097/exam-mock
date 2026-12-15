@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDCP Mock Exam — Batch D</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: #172b3e;
+      background: #eef3f7;
+      line-height: 1.55;
+      --navy: #15344b;
+      --blue: #176c91;
+      --green: #187449;
+      --red: #ab3535;
+      --muted: #627586
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 20px 24px
+    }
+
+    header>div {
+      max-width: 1040px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 12px
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      margin: 0
+    }
+
+    h2 {
+      font-size: 1.3rem
+    }
+
+    small,
+    .muted {
+      color: var(--muted)
+    }
+
+    header small {
+      color: #b6d5e2;
+      letter-spacing: .08em
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #dbe5ec;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px #15344b08
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .stat {
+      background: #f0f5f8;
+      border-radius: 10px;
+      padding: 14px
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--navy)
+    }
+
+    .stat small {
+      font-size: .8rem
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 16px;
+      align-items: start
+    }
+
+    .tag {
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue)
+    }
+
+    .stem {
+      font-size: 1.17rem;
+      font-weight: 650;
+      margin: 16px 0 22px
+    }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid #cddbe5;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 10px 0;
+      cursor: pointer;
+      min-height: 58px
+    }
+
+    .option:hover {
+      background: #f1f8fb
+    }
+
+    .option.selected {
+      border: 2px solid var(--blue);
+      background: #eaf5fa;
+      padding: 13px
+    }
+
+    .option.good {
+      background: #eaf8ef;
+      border-color: #409967
+    }
+
+    .option.bad {
+      background: #fff0f0;
+      border-color: #b94a4a
+    }
+
+    .option input {
+      accent-color: var(--blue);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0
+    }
+
+    .letter {
+      font-weight: 750;
+      min-width: 1.3em
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .spread {
+      justify-content: space-between
+    }
+
+    .controls {
+      margin-top: 22px
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 15px 0
+    }
+
+    .nav button {
+      padding: 8px 0;
+      min-width: 0;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .nav .answered {
+      background: #e0f0e8;
+      color: #146640;
+      border-color: #8fc4a7
+    }
+
+    .nav .flagged {
+      background: #fff0d5;
+      color: #865600;
+      border-color: #d4a65a
+    }
+
+    .nav .current {
+      outline: 3px solid #176c91;
+      outline-offset: 1px
+    }
+
+    .nav .wrong {
+      background: #fde8e8;
+      color: #9b2626;
+      border-color: #e3a3a3
+    }
+
+    .nav .right {
+      background: #e0f0e8;
+      color: #146640;
+      border-color: #8fc4a7
+    }
+
+    button {
+      font: inherit;
+      font-weight: 650;
+      border: 1px solid #cbd9e2;
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      padding: 10px 15px;
+      cursor: pointer
+    }
+
+    button:hover {
+      filter: brightness(.96)
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: default
+    }
+
+    .primary {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue)
+    }
+
+    .danger {
+      background: #a93232;
+      color: white;
+      border-color: #a93232
+    }
+
+    .full {
+      width: 100%;
+      margin-top: 10px
+    }
+
+    input[type=text] {
+      font: inherit;
+      border: 1px solid #cbd9e2;
+      border-radius: 8px;
+      padding: 12px;
+      width: 100%;
+      max-width: 440px;
+      margin: 6px 0 18px
+    }
+
+    #clock {
+      font-size: 1.6rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    #clock.urgent {
+      color: #ffbc99
+    }
+
+    .progress {
+      height: 7px;
+      background: #dce8ee;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0 18px
+    }
+
+    .progress div {
+      height: 100%;
+      background: var(--blue);
+      transition: width .2s
+    }
+
+    .explain {
+      padding: 14px;
+      background: #f0f6fa;
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      margin-top: 18px
+    }
+
+    .explain p {
+      margin: 6px 0
+    }
+
+    .score {
+      font-size: clamp(2.8rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .pass {
+      color: var(--green)
+    }
+
+    .fail {
+      color: var(--red)
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .9rem
+    }
+
+    th,
+    td {
+      padding: 9px;
+      border-bottom: 1px solid #e0e8ee;
+      text-align: left
+    }
+
+    th {
+      background: #f0f5f8
+    }
+
+    td:last-child,
+    th:last-child {
+      text-align: right
+    }
+
+    .notice {
+      background: #fff5df;
+      border: 1px solid #ead09d;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 12px 0
+    }
+
+    .legend {
+      font-size: .78rem;
+      color: var(--muted)
+    }
+
+    .flag-active {
+      background: #fff0d5;
+      border-color: #d4a65a
+    }
+
+    footer {
+      text-align: center;
+      font-size: .78rem;
+      color: var(--muted);
+      padding: 12px 16px 32px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media(max-width:750px) {
+
+      html,
+      body {
+        overflow-x: hidden
+      }
+
+      header {
+        padding: 14px 16px
+      }
+
+      header>div {
+        gap: 12px
+      }
+
+      main {
+        margin: 16px auto;
+        padding: 0 12px
+      }
+
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .panel {
+        padding: 16px;
+        border-radius: 12px
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px
+      }
+
+      .stat {
+        padding: 10px
+      }
+
+      .stat strong {
+        font-size: 1.3rem
+      }
+
+      .nav {
+        grid-template-columns: repeat(8, 1fr)
+      }
+
+      .stem {
+        font-size: 1.05rem
+      }
+
+      .option {
+        padding: 12px;
+        min-height: 48px
+      }
+
+      .option.selected {
+        padding: 11px
+      }
+
+      .option span:last-child {
+        overflow-wrap: anywhere
+      }
+
+      button {
+        min-height: 44px;
+        -webkit-tap-highlight-color: transparent
+      }
+
+      .nav button {
+        min-height: 40px
+      }
+
+      #clock {
+        font-size: 1.3rem
+      }
+
+      input[type=text] {
+        font-size: 16px
+      }
+    }
+
+    @media(max-width:480px) {
+      .nav {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px
+      }
+
+      .controls {
+        gap: 8px
+      }
+
+      .controls button {
+        flex: 1 1 auto;
+        padding: 10px 12px
+      }
+
+      #results .controls button {
+        width: 100%
+      }
+
+      .stat strong {
+        font-size: 1.15rem
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <div><small>CDCP • INDEPENDENT MOCK EXAM</small>
+        <h1>Batch D / Examination Simulator</h1>
+      </div>
+      <div id="clock" aria-live="off">60:00</div>
+    </div>
+  </header>
+  <main>
+    <section class="panel" id="intro">
+      <div class="tag">Candidate instructions</div>
+      <h2>Ready to begin?</h2>
+      <p>English multiple-choice questions based on your Batch D CDCP study material.</p>
+      <div class="stats">
+        <div class="stat"><strong id="intro-total">40</strong><small>Questions</small></div>
+        <div class="stat"><strong>60 min</strong><small>Time limit</small></div>
+        <div class="stat"><strong id="intro-pass">27/40</strong><small>Pass mark (67.5%)</small></div>
+      </div>
+      <p>Choose one answer per question. Closed book; a calculator is permitted. You may skip, flag or change answers
+        before submission. Unanswered questions score zero. The exam submits automatically when time expires.</p><label
+        for="name"><strong>Candidate name (optional)</strong></label><br><input id="name" type="text" maxlength="80"
+        placeholder="Enter your name"><br><button class="primary" id="start">Start examination</button>
+      <p class="muted" style="margin-top:14px;font-size:.85rem">Timer starts only when you press Start. Answers and
+        explanations remain hidden until submission.</p>
+    </section>
+    <section id="results" class="panel" hidden></section>
+    <section id="exam" class="layout" hidden>
+      <div class="panel">
+        <div class="row spread">
+          <div class="tag" id="number"></div><button id="flag">⚑ Mark for review</button>
+        </div>
+        <div id="stem" class="stem"></div>
+        <div id="options"></div>
+        <div id="explanation" class="explain" hidden></div>
+        <div class="row spread controls"><button id="prev">← Previous</button><button id="clear">Clear
+            answer</button><button class="primary" id="next">Next →</button></div>
+      </div>
+      <aside class="panel">
+        <div class="tag" id="navtitle">Question navigator</div>
+        <div class="stats" style="grid-template-columns:1fr 1fr 1fr;gap:5px">
+          <div class="stat"><strong id="answered">0</strong><small>Answered</small></div>
+          <div class="stat"><strong id="blank">40</strong><small>Blank</small></div>
+          <div class="stat"><strong id="marked">0</strong><small>Marked</small></div>
+        </div>
+        <div class="progress">
+          <div id="progress"></div>
+        </div>
+        <div id="nav" class="nav"></div>
+        <p id="legend" class="legend">Green: answered · Amber: marked · Outline: current</p><button id="jump"
+          class="full">Next unanswered</button><button id="submit" class="primary full">Finish examination</button>
+      </aside>
+    </section>
+  </main>
+  <footer>Independent practice material • Batch D • Not an official examination</footer>
+  <script>
+    'use strict';
+    const BATCH = 'D', Q = [
+      { "m": 1, "p": "-", "q": "Which formula can provide a simple “cost of downtime per hour” without taking seasonality and other factor into account?", "o": ["Revenue/52", "Revenue/1024", "Revenue/365", "Revenue/8760"], "c": 3, "e": "Estimasi cepat biaya downtime per jam membagi revenue tahunan dengan 8.760 jam (365 × 24)." },
+      { "m": 2, "p": "-", "q": "Which of the following is an example of a data centre facility standard?", "o": ["Uptime institute Tier standard topology", "ANSI/TIA-942", "PCI-DSS", "ISO 14000"], "c": 1, "e": "ANSI/TIA-942 adalah contoh standar fasilitas data centre." },
+      { "m": 3, "p": "-", "q": "Before making the selection of a data centre site, one must:", "o": ["Make sure that the data centre is not too far from the main office", "Perform an extensive risk analyses on potential natural-and man-made hazards", "Ensure that there is suffcient parking space for both own staff and customers", "Thet the building has a prestigious outlook"], "c": 1, "e": "Analisis risiko menyeluruh terhadap ancaman alam dan buatan manusia wajib dilakukan sebelum memilih lokasi." },
+      { "m": 3, "p": "-", "q": "Telecommunication connections and carrier handover points takes place:", "o": ["In the Meet-me / entrance room", "At the network operations control centre", "In the security room", "In the service corridor"], "c": 0, "e": "Titik serah terima operator telekomunikasi berada di Meet-me / entrance room." },
+      { "m": 4, "p": "-", "q": "Why should there be a gap/clearance between the air-conditioning unit and the raised floor structure?", "o": ["To ensure that overpressure can release from the raised floor", "To allow easy access for maintenance", "To ensure that vibration does not transfer to the raised floor", "To allow for an ease visual inspection for water leakage in the drip tray under the air-conditioning unit"], "c": 2, "e": "Jarak/pemisahan rangka AC mencegah getaran berpindah ke struktur raised floor." },
+      { "m": 4, "p": "-", "q": "Which is the most damaging type of floor load?", "o": ["Concentrated Load / point load (CP/PL)", "Uniformly distributed load (UDL)", "Rolling Load (RL)", "All loads are equally damaging to raised floor tiles"], "c": 2, "e": "Rolling Load (RL) dari peralatan beroda yang bergerak paling berisiko merusak panel raised floor." },
+      { "m": 4, "p": "-", "q": "What is the minimum clearance space required below water springkler heads and nozzles of gas-based fire suppression system ?", "o": ["46 cm", "64 cm", "60 cm", "120 cm"], "c": 0, "e": "Jarak bebas minimum di bawah kepala sprinkler dan nozzle gas suppression adalah sekitar 45–46 cm (18 inci)." },
+      { "m": 4, "p": "-", "q": "The copper wire used for grounding the racks to the SRG should be of which type?", "o": ["Thin copper cable to keep the cost low for grounding", "Thick copper cable to create better grounding", "Braided copper wire or flat copper strip", "Copper cable with plastic insulation (isolation)"], "c": 2, "e": "Braided copper wire atau flat copper strip ideal untuk bonding rack ke Signal Reference Grid (SRG)." },
+      { "m": 5, "p": "-", "q": "What is the minimum required light level strength for a computer room?", "o": ["200 Lumen", "300 Lux", "500 Lux", "600 Lumen"], "c": 2, "e": "Tingkat pencahayaan minimum untuk computer room adalah 500 Lux." },
+      { "m": 6, "p": "-", "q": "Whre I = current, P = Power, R = Resistance and V = Voltage; what is the formula for power?", "o": ["P = V * I", "P = I * R", "P = I / V", "P = V * R"], "c": 0, "e": "Rumus daya listrik dasar adalah P = V × I." },
+      { "m": 6, "p": "-", "q": "When having two non-synchronized power sources the ATS / STS need to be of the type?", "o": ["Break before make", "Make before break", "Both make before break of break before make can be used", "Both an ATS and STS can never handle two non-synchronized sources"], "c": 0, "e": "Untuk dua sumber yang tidak tersinkronisasi, transfer switch harus bertipe break-before-make." },
+      { "m": 6, "p": "-", "q": "What are the requirements for phase balancing for a three phase power supply ?", "o": ["No requirements, as long as each phase is not overloaded", "Phase balance should preferably be kept within 10-15 %", "Phase balance should preferably be kept within 25-35 %", "Phase balance is only required for single phase equipment"], "c": 1, "e": "Ketidakseimbangan beban tiga fasa sebaiknya dijaga dalam rentang 10–15%." },
+      { "m": 6, "p": "-", "q": "What does the ‘form factor’ describe for Electrical Distribution Board (DB) ?", "o": ["Form factor describes the physical dimensions of the DB", "Form Factor describes the aesthetics (looks) of the DB such as colour etc", "Form factor describes the physical separation of various functional components and connections within a DB", "Form Factor describes how to assemble the various parts of the DB to become one single DB"], "c": 2, "e": "Form factor (Form 1–4) menggambarkan pemisahan fisik komponen fungsional dan terminasi di dalam panel distribusi." },
+      { "m": 6, "p": "-", "q": "Why is the primary cause of total harmonic distortion of the voltage (THDv)", "o": ["Lack of proper maintenance on equipment in the data centre", "Usage of non-ICT equipment in the data centre, such as drills, vacuum cleaners etc.", "Total harmonic distortion of the carrent (THDi)", "Pool voltage regulating UPS or stabilizers"], "c": 2, "e": "Distorsi harmonik arus (THDi) merupakan penyebab utama timbulnya distorsi harmonik tegangan (THDv)." },
+      { "m": 6, "p": "-", "q": "Which formula is correct?", "o": ["Watt = Vold Ampere / power factor", "Watt = volt ampere * power factor", "Power factor = volt ampere * watt", "Volt ampere = watt * power factor"], "c": 1, "e": "Daya nyata (Watt) = Daya semu (VA) × power factor." },
+      { "m": 6, "p": "-", "q": "Which of the following is the most reliable UPS parallel configuration ?", "o": ["Bypass / Hot-standby parallel", "Parallel redundant", "Isolated parallel redundant", "Whatever parallel configuration is being used has no influence on reliability"], "c": 2, "e": "Isolated parallel redundant merupakan konfigurasi UPS paralel yang paling andal." },
+      { "m": 7, "p": "-", "q": "To which field ‘E’ or ‘H’ does magnetic fields belong and what is the most common safety level applied for human safety?", "o": ["E-fields up to 10 mG", "E-fields up to 37.5 mG", "H-fields up to 10 mG", "H-fields up to 37.5 mG"], "c": 2, "e": "Medan magnet termasuk H-field, dengan batas paparan jangka panjang yang umum direkomendasikan hingga 10 mG." },
+      { "m": 7, "p": "-", "q": "What is the most cost-effective way to avoid EMF issues within the computer room?", "o": ["Create a distance between the EMF source and the ICT equipment / copper network cabling.", "Install TUV approved shielding material.", "Reducing the voltage in the computer room.", "Reducing the temperature in computer room to 18°C / 64°Fahrenheit."], "c": 0, "e": "Memberi jarak antara sumber EMF dan perangkat ICT/kabel tembaga adalah cara paling efektif biaya." },
+      { "m": 8, "p": "-", "q": "What determines the depth of a computer rack?", "o": ["The required airflow through the rack", "The ease of rack maintenance", "The available floorspace", "The size of the equipment"], "c": 3, "e": "Kedalaman rack terutama ditentukan oleh ukuran fisik perangkat yang akan dipasang." },
+      { "m": 8, "p": "-", "q": "What should be a consideration when having casters (rollers/wheels) or feet under the rack?", "o": ["The casters and feet should be larger to avoid a too heavy point load on the floor tile.", "Skirts at the bottom of the rack to avoid air flow between the hot and cold aisles.", "Casters and feet should be of a soft material, for example rubber, to avoid damage to the raised floor tile.", "Casters and feet should not be locked to ensure the racks are still able to be moved to another position."], "c": 1, "e": "Base skirt diperlukan untuk menutup celah di bawah rack agar udara dingin dan panas tidak bercampur." },
+      { "m": 9, "p": "-", "q": "What are the four main components of a refrigeration circuit?", "o": ["Evaporation, membrane filter, monitor sensor, pressure valve.", "Evaporator, compressor, condenser, expansion valve.", "Condenser, expansion valve, buffer tank, de-icing unit.", "Thermostat, monitoring interface, indoor unit, outdoor unit."], "c": 1, "e": "Empat komponen utama sirkuit refrigerasi: evaporator, compressor, condenser, dan expansion valve." },
+      { "m": 9, "p": "-", "q": "What determines the air volume displacement of ICT equipment?", "o": ["The internal fans of ICT equipment.", "The fans of the air conditioner.", "The pumps of the chilled water system.", "The pressure under the raised floor in combination with the percentage of surface opening of the raised floorboard/tile."], "c": 0, "e": "Volume perpindahan udara pada perangkat ICT ditentukan oleh kipas internal perangkat tersebut." },
+      { "m": 9, "p": "-", "q": "What is a potential risk when using floor mounted cool air ducting systems?", "o": ["The neighbouring racks could have a potential cooling impact.", "There are no risks when using floor mounted cool air ducting systems.", "Using floor mounted cool air ducting systems will increase the computer room relative humidity.", "Using floor mounted cool air ducting systems will increase the computer room temperature."], "c": 0, "e": "Ducting udara dingin dapat mengurangi suplai udara dingin ke rack di sekitarnya." },
+      { "m": 10, "p": "-", "q": "What is/are potential risk(s) when using well water as a back-up supply?", "o": ["The well water pressure could be too high causing leakage at the joints of the water piping.", "Well water could be of a low quality reducing the chiller capacity/efficiency and life span. Also, the supply capability (litres/gallons per hour) could be too low.", "Well water could create corrosion in the evaporator coils of the air-conditioning systems.", "The well water temperature could be too low creating a too low temperature in the cold aisle."], "c": 1, "e": "Air sumur berisiko memiliki kualitas rendah (menurunkan efisiensi/umur chiller) serta kapasitas suplai per jam yang kurang." },
+      { "m": 11, "p": "-", "q": "What is the maximum length of a network connection using Cat 6A copper cabling?", "o": ["30 metres", "120 metres (100 metres solid cable + 2 × 10 metres flexible cables)", "100 metres (90 metres solid cable + a total of 10 metres flexible cables)", "275 metres"], "c": 2, "e": "Panjang kanal maksimum kabel tembaga Cat 6A adalah 100 meter (90 m kabel solid + total 10 m patch cord fleksibel)." },
+      { "m": 11, "p": "-", "q": "An optical fibre cable comes with the specifications 50/125 µm. What do the numbers represent?", "o": ["The first number represents the distance for a 10 Gb/s connection; the second number represents the distance for a 1 Gb/s connection.", "The first number represents the diameter of the core; the second number represents the diameter of the cladding in microns.", "The first number represents the diameter of the core; the second number represents the actual diameter of the cable including the buffer and jacket.", "The first number represents the required distance to single-phase power cabling; the second number represents the required distance to three-phase cabling."], "c": 1, "e": "Angka pertama menunjukkan diameter core dan angka kedua menunjukkan diameter cladding dalam mikron (µm)." },
+      { "m": 12, "p": "-", "q": "From the list below, which sensor detects smoke the fastest?", "o": ["Photoelectric detector", "VESDA/HSSD", "Ionization detector", "Sprinkler bulbs"], "c": 1, "e": "VESDA / HSSD (Very Early Smoke Detection Apparatus) mendeteksi asap paling cepat melalui air sampling." },
+      { "m": 12, "p": "-", "q": "A fire extinguisher in the data centre is found which is classed as ABC. Is this suitable?", "o": ["Yes", "Depends on the brand", "Only for fires not related to electrical power", "No"], "c": 0, "e": "APAR kelas ABC sesuai karena mencakup kelas A, B, dan C (kebakaran peralatan listrik bertegangan)." },
+      { "m": 12, "p": "-", "q": "Which design consideration should be implemented with an Inergen-based fire suppression system?", "o": ["Install protective covers around the nozzles to avoid accidental gas dumps.", "Install the gas containers (tanks) close to the data centre.", "To use Inergen only for fires which are not related to electrical power.", "Pressure relief valves are required in the room that needs protection."], "c": 3, "e": "Sistem gas inert seperti Inergen memerlukan pressure relief damper/valve untuk mengelola tekanan berlebih saat pelepasan gas." },
+      { "m": 13, "p": "-", "q": "Escape route signage should be placed where?", "o": ["Only at emergency escape doors.", "Only at the main entrance of the data centre building.", "At every door providing a pathway.", "At every door including riser doors, doors of storage closets, etc."], "c": 2, "e": "Rambu/peta jalur evakuasi harus ditempatkan di setiap pintu yang menyediakan jalur keluar." },
+      { "m": 14, "p": "-", "q": "Should alarms have various thresholds?", "o": ["No, since all alarms are important.", "Yes, there should be thresholds set depending on the time of the day (e.g. out of office hours).", "Yes, both severity-based and timing-based.", "No, only when voice dialling is implemented for alarm notification."], "c": 2, "e": "Sistem alarm harus mendukung threshold berbasis tingkat keparahan (severity-based) dan waktu/durasi (timing-based)." },
+      { "m": 1, "p": "1", "q": "Which pair represents the MAIN causes of data centre downtime identified in the material?", "o": ["Cooling failure and fire only", "Natural hazards and utility outages only", "Cyberattacks and software upgrades only", "Human error and hardware/system failure"], "c": 3, "e": "Human error dan hardware/system failure merupakan penyebab utama yang ditandai." },
+      { "m": 2, "p": "3", "q": "Which pair correctly matches the ANSI/TIA-942 rated levels with their key characteristics?", "o": ["Rated-3: concurrently maintainable; Rated-4: fault tolerant", "Rated-2: fault tolerant; Rated-3: single path only", "Rated-1: concurrently maintainable; Rated-2: fault tolerant", "Rated-3: fault tolerant; Rated-4: concurrently maintainable only"], "c": 0, "e": "Rated-3 memungkinkan maintenance tanpa gangguan critical load; Rated-4 menambahkan fault tolerance." },
+      { "m": 3, "p": "6", "q": "A technician needs to configure and test newly delivered servers before production deployment. Which area is MOST appropriate?", "o": ["Staging area", "Meet-me room", "Service corridor", "Holding area"], "c": 0, "e": "Staging area untuk acclimatisation, inspeksi, konfigurasi dan pengujian sebelum deployment." },
+      { "m": 4, "p": "7", "q": "What is the MINIMUM recommended raised floor height in the material?", "o": ["600 mm", "300 mm", "400 mm", "200 mm"], "c": 2, "e": "Minimum 40 cm; 60 cm lebih disukai." },
+      { "m": 5, "p": "9", "q": "Which lighting circuit arrangement should ALWAYS be avoided according to the material?", "o": ["Fluorescent lights sharing the ICT UPS", "Protected fixtures installed in equipment aisles", "Lighting supported by a standby generator", "Lighting supplied by an independent circuit"], "c": 0, "e": "Fluorescent lights tidak boleh menggunakan UPS yang sama dengan ICT." },
+      { "m": 6, "p": "17–18", "q": "Which UPS classification is BEST suited to a mission-critical data centre requiring voltage and frequency independence?", "o": ["VI", "VFD", "VFI", "A conventional standby UPS"], "c": 2, "e": "VFI = Voltage and Frequency Independent; true online double conversion." },
+      { "m": 8, "p": "25", "q": "Which measure BEST prevents hot exhaust air from recirculating through unused rack-unit spaces?", "o": ["Add a top-mounted fan to every rack.", "Install blanking panels.", "Install brush grommets beneath the floor.", "Increase rack depth."], "c": 1, "e": "Blanking panels menutup ruang U kosong untuk mencegah hot/cold air mixing." },
+      { "m": 9, "p": "27", "q": "What are the principal risks of low and high relative humidity, respectively?", "o": ["Electrostatic discharge and corrosion", "Corrosion and electrostatic discharge", "Condensation and electrostatic discharge", "Corrosion and overheating"], "c": 0, "e": "Low RH meningkatkan risiko ESD, high RH meningkatkan risiko corrosion." },
+      { "m": 14, "p": "41", "q": "Which statement BEST describes the difference between EMS and BMS?", "o": ["Both control without monitoring.", "EMS controls; BMS monitors only.", "EMS monitors; BMS monitors and controls.", "Both monitor only."], "c": 2, "e": "EMS monitors only; BMS monitors and control." }
+    ], MODULES = ['Mission Critical Site', 'Data Centre Standards', 'Location, Building and Construction', 'Raised Flooring and Suspended Ceiling', 'Light', 'Power Infrastructure', 'EMF', 'Equipment Racks', 'Cooling Infrastructure', 'Water Supply', 'Network Infrastructure', 'Fire Protection', 'Physical Security and Safety', 'Auxiliary Systems'];
+    const N = Q.length, PASS = Math.ceil(N * 0.675);
+    const $ = id => document.getElementById(id); const KEY = 'cdcp-mock-20261211-' + BATCH + '-' + N; let S = { name: '', started: false, done: false, deadline: 0, ended: 0, i: 0, a: Array(N).fill(null), f: Array(N).fill(false) }; let ticking;
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) { } }
+    function load() { try { let s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a.length === N && s.f.length === N) S = s } catch (e) { } }
+    function el(tag, txt, cls) { let n = document.createElement(tag); if (txt !== undefined) n.textContent = txt; if (cls) n.className = cls; return n }
+    const nAnswered = () => S.a.filter(x => x !== null).length; const score = () => Q.reduce((a, q, i) => a + (S.a[i] === q.c ? 1 : 0), 0); const wrong = i => S.a[i] !== Q[i].c;
+    function tick() { let remaining = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000)); if (S.done) remaining = Math.max(0, Math.ceil((S.deadline - S.ended) / 1000)); $('clock').textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0'); $('clock').classList.toggle('urgent', remaining <= 300 && !S.done); if (!S.done && remaining === 0) finish(true) }
+    function render() {
+      let q = Q[S.i]; $('intro').hidden = S.started; $('exam').hidden = !S.started; $('results').hidden = !S.done; if (!S.started) return; $('number').textContent = 'Question ' + (S.i + 1) + ' of ' + N + (S.done ? ' · Module ' + q.m : ''); $('stem').textContent = q.q; $('options').replaceChildren(); q.o.forEach((o, j) => { let label = el('label', undefined, 'option' + (S.a[S.i] === j ? ' selected' : '') + (S.done ? (j === q.c ? ' good' : S.a[S.i] === j ? ' bad' : '') : '')); let inp = el('input'); inp.type = 'radio'; inp.name = 'answer'; inp.checked = S.a[S.i] === j; inp.disabled = S.done; inp.onchange = () => { S.a[S.i] = j; save(); render() }; label.append(inp, el('span', String.fromCharCode(65 + j) + '.', 'letter'), el('span', o)); if (S.done && j === q.c) label.append(el('span', '✓', 'pass')); $('options').append(label) }); $('explanation').hidden = !S.done; if (S.done) { $('explanation').replaceChildren(el('strong', S.a[S.i] === q.c ? 'Correct answer' : S.a[S.i] === null ? 'Unanswered' : 'Incorrect answer'), el('p', 'Correct: ' + String.fromCharCode(65 + q.c) + '. ' + q.o[q.c]), el('p', q.e), el('small', 'Source: Batch D • Module ' + q.m)) }
+      $('flag').hidden = S.done; $('flag').textContent = S.f[S.i] ? '⚑ Marked for review' : '⚑ Mark for review'; $('flag').classList.toggle('flag-active', S.f[S.i]); $('prev').disabled = S.i === 0; $('clear').hidden = S.done; $('clear').disabled = S.a[S.i] === null; $('next').textContent = S.i === N - 1 ? (S.done ? 'Last question' : 'Finish →') : 'Next →'; $('next').disabled = S.done && S.i === N - 1; $('answered').textContent = nAnswered(); $('blank').textContent = N - nAnswered(); $('marked').textContent = S.f.filter(Boolean).length; $('progress').style.width = (nAnswered() / N * 100) + '%'; $('nav').replaceChildren(); Q.forEach((q, i) => { let b = el('button', i + 1, (S.done ? (wrong(i) ? 'wrong' : 'right') : S.f[i] ? 'flagged' : S.a[i] !== null ? 'answered' : '') + (i === S.i ? ' current' : '')); b.type = 'button'; b.title = 'Question ' + (i + 1); b.onclick = () => go(i); $('nav').append(b) }); $('legend').textContent = S.done ? 'Green: correct · Red: incorrect or unanswered · Outline: current' : 'Green: answered · Amber: marked · Outline: current'; $('jump').textContent = S.done ? 'Next incorrect answer' : 'Next unanswered'; $('jump').disabled = S.done ? score() === N : nAnswered() === N; $('submit').hidden = S.done;
+    }
+    function go(i) { S.i = i; save(); render() }
+    function finish(expired = false) { if (S.done) return; let blank = N - nAnswered(); if (!expired && !confirm('Submit Batch ' + BATCH + '? ' + blank + ' unanswered question(s) will be marked incorrect. You cannot change answers after submission.')) return; S.done = true; S.ended = Math.min(Date.now(), S.deadline); S.i = 0; clearInterval(ticking); save(); render(); result(); tick(); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+    function report() { let lines = ['CDCP Mock Exam — Batch ' + BATCH, 'Candidate: ' + (S.name || 'Anonymous'), 'Score: ' + score() + '/' + N + ' (' + (score() / N * 100).toFixed(1) + '%)', 'Result: ' + (score() >= PASS ? 'PASS' : 'FAIL'), 'Answered: ' + nAnswered() + '/' + N, 'Time used: ' + Math.max(0, Math.round((S.ended - (S.deadline - 3600000)) / 1000)) + ' seconds', '', 'Module performance:']; MODULES.forEach((m, j) => { let ids = Q.map((q, i) => q.m === j + 1 ? i : -1).filter(i => i >= 0); if (ids.length) lines.push(m + ': ' + ids.filter(i => !wrong(i)).length + '/' + ids.length) }); return lines.join('\n') }
+    function result() { let r = $('results'); r.replaceChildren(); let sc = score(), passed = sc >= PASS; let title = el('div', 'EXAMINATION RESULT · BATCH ' + BATCH, 'tag'); let headline = el('div', sc + '/' + N + '  ·  ' + (sc / N * 100).toFixed(1) + '%', 'score ' + (passed ? 'pass' : 'fail')); r.append(title, headline, el('h2', (passed ? 'PASS' : 'FAIL') + ' — ' + (S.name || 'Candidate'), passed ? 'pass' : 'fail'), el('p', 'Passing score: ' + PASS + '/' + N + ' (67.5%) · Correct: ' + sc + ' · Incorrect: ' + (nAnswered() - sc) + ' · Unanswered: ' + (N - nAnswered()))); let t = el('table'), tr = el('tr'); tr.append(el('th', 'Module'), el('th', 'Correct / Total')); let thead = el('thead'); thead.append(tr); t.append(thead); let tbody = el('tbody'); MODULES.forEach((m, j) => { let ids = Q.map((q, i) => q.m === j + 1 ? i : -1).filter(i => i >= 0); let tr = el('tr'); tr.append(el('td', (j + 1) + '. ' + m), el('td', ids.filter(i => !wrong(i)).length + '/' + ids.length)); tbody.append(tr) }); t.append(tbody); r.append(t); let actions = el('div', undefined, 'row controls'); let review = el('button', 'Review mistakes', 'primary'); review.disabled = sc === N; review.onclick = () => { go(Q.findIndex((q, i) => wrong(i))); $('exam').scrollIntoView({ behavior: 'smooth' }) }; let download = el('button', 'Download score report'); download.onclick = () => { let blob = new Blob([report()], { type: 'text/plain;charset=utf-8' }), url = URL.createObjectURL(blob), a = el('a'); a.href = url; a.download = 'CDCP-Batch-' + BATCH + '-Result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }; let reset = el('button', 'Retake batch'); reset.onclick = () => { if (confirm('Start a fresh attempt? The saved result will be cleared.')) { try { localStorage.removeItem(KEY) } catch (e) { } location.reload() } }; actions.append(review, download, reset); r.append(actions, el('p', 'Scroll down to review each answer and its Indonesian explanation.', 'muted')) }
+    $('intro-total').textContent = N; $('intro-pass').textContent = PASS + '/' + N;
+    $('start').onclick = () => { S.name = $('name').value.trim(); S.started = true; S.deadline = Date.now() + 3600000; save(); render(); tick(); ticking = setInterval(tick, 500) }; $('prev').onclick = () => go(Math.max(0, S.i - 1)); $('next').onclick = () => S.i < N - 1 ? go(S.i + 1) : finish(); $('clear').onclick = () => { S.a[S.i] = null; save(); render() }; $('flag').onclick = () => { S.f[S.i] = !S.f[S.i]; save(); render() }; $('submit').onclick = () => finish(); $('jump').onclick = () => { for (let j = 1; j <= N; j++) { let i = (S.i + j) % N; if (S.done ? wrong(i) : S.a[i] === null) { go(i); break } } }; load(); render(); if (S.started) { if (S.done) { result(); tick() } else { tick(); if (!S.done) ticking = setInterval(tick, 500) } }
+  </script>
+</body>
+
+</html>
